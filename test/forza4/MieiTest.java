@@ -39,4 +39,16 @@ class MieiTest {
         return p;
     }
 
+    /** il giocatore che inizia è sempre il rosso. In questo caso può essere che getTurno() dia null o giallo*/
+    @Test
+    void cominciaRosso() {
+        Forza4 p = new Forza4();
+        assertEquals(Disco.ROSSO, p.getTurno());
+    }
+
+    @Test
+    void nuovaPartita() {
+        Forza4 p = new Forza4();
+    }
+
 }

@@ -1,6 +1,9 @@
 // Forza 4 — Programmazione Orientata agli Oggetti e Laboratorio, Udine, a.a. 2026-27
 package forza4;
 
+import griglia.Griglia;
+import java.util.List;
+import java.util.ArrayList;
 /**
  * Una partita di Forza 4.
  *
@@ -31,6 +34,10 @@ public class Forza4 {
     public static final int RIGHE = 6;
     /** Quante colonne ha la griglia. */
     public static final int COLONNE = 7;
+    private Disco turno;
+    private Griglia<Disco> griglia = new Griglia<>(RIGHE, COLONNE);
+    private boolean finita;
+    private Disco vincitore;
 
     // TODO: i campi
 
@@ -40,6 +47,14 @@ public class Forza4 {
      */
     public Forza4() {
         // TODO
+        for(int r=0 ; r < RIGHE; r++){
+            for(int c = 0 ; c < COLONNE; c++){
+                griglia.svuota(r, c);
+            }
+        }
+        this.turno = Disco.ROSSO;
+        this.vincitore = null;
+        this.finita = false;
     }
 
     /**
@@ -47,7 +62,7 @@ public class Forza4 {
      * ensures: ROSSO o GIALLO; a partita finita null, perché non deve giocare nessuno.
      */
     public Disco getTurno() {
-        return null; // TODO
+        return this.turno; // TODO
     }
 
     /**
@@ -67,6 +82,7 @@ public class Forza4 {
      *   falso. Non lancia eccezioni: per una colonna che non esiste è falso.
      */
     public boolean isValida(int colonna) {
+        if(!isFinita() && colonna >= 0 && colonna <=6)
         return false; // TODO
     }
 
@@ -88,7 +104,7 @@ public class Forza4 {
      * ensures: il colore di chi ha vinto, o null se non ha vinto nessuno (ancora, o perché è finita pari).
      */
     public Disco getVincitore() {
-        return null; // TODO
+        return this.vincitore; // TODO
     }
 
     /**
@@ -96,7 +112,7 @@ public class Forza4 {
      * ensures: vero se qualcuno ha vinto, o se la griglia è piena.
      */
     public boolean isFinita() {
-        return false; // TODO
+        return this.finita; // TODO
     }
 
     // ---------------------------------------------------------------------------------------------
