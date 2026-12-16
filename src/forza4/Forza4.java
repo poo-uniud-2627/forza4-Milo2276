@@ -2,8 +2,6 @@
 package forza4;
 
 import griglia.Griglia;
-import java.util.List;
-import java.util.ArrayList;
 /**
  * Una partita di Forza 4.
  *
@@ -72,7 +70,10 @@ public class Forza4 {
      *   fra 0 e 6, lancia IllegalArgumentException.
      */
     public Disco get(int riga, int colonna) {
-        return null; // TODO
+        if(riga < 0 || riga > 5 || colonna < 0 || colonna > 6){
+            throw new IllegalArgumentException();
+        }
+        return griglia.get(riga, colonna); // TODO
     }
 
     /**
@@ -82,7 +83,9 @@ public class Forza4 {
      *   falso. Non lancia eccezioni: per una colonna che non esiste è falso.
      */
     public boolean isValida(int colonna) {
-        if(!isFinita() && colonna >= 0 && colonna <=6)
+        if(!isFinita() && colonna >= 0 && colonna <=6 && get(5, colonna) == null){
+            return true;
+        }
         return false; // TODO
     }
 
@@ -96,7 +99,33 @@ public class Forza4 {
      *   Se isValida(colonna) è falso, lancia IllegalArgumentException e la partita non cambia.
      */
     public int gioca(int colonna) {
-        return -1; // TODO
+        if (!isValida(colonna)) {
+            throw new IllegalArgumentException();
+        }
+
+        int r = 0;
+
+        for (r = 0; r < RIGHE; r++) {
+            if (griglia.isVuota(r, colonna)) {
+                griglia.metti(r, colonna, turno);
+                break;
+            }
+        }
+
+        if (quattroInFila(r, colonna)) {
+            this.vincitore = turno;
+            this.finita = true;
+            this.turno = null;
+        }
+        else if (griglia.isPiena()) {
+            this.finita = true;
+            this.turno = null;
+        }
+        else {
+            this.turno = this.turno.altro();
+        }
+
+        return r;
     }
 
     /**

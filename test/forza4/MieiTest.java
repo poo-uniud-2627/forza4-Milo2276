@@ -39,16 +39,69 @@ class MieiTest {
         return p;
     }
 
-    /** il giocatore che inizia è sempre il rosso. In questo caso può essere che getTurno() dia null o giallo*/
+    // Perché: il giocatore che inizia è sempre il rosso. In questo caso può essere che getTurno() sia null o giallo
     @Test
     void cominciaRosso() {
         Forza4 p = new Forza4();
         assertEquals(Disco.ROSSO, p.getTurno());
     }
 
+    // Perché: non inizializza correttamente la griglia e potrebbe lasciare alcune caselle occupate.
     @Test
-    void nuovaPartita() {
+    void grigliaVuota() {
         Forza4 p = new Forza4();
+        for (int r = 0; r < Forza4.RIGHE; r++) {
+            for (int c = 0; c < Forza4.COLONNE; c++) {
+                assertNull(p.get(r, c));
+            }
+        }
     }
 
+    // Perché: non cambia turno dopo una mossa e potrebbe lasciare giocare sempre lo stesso giocatore.
+    @Test
+    void cambioTurno() {
+        Forza4 p = new Forza4();
+
+        p.gioca(0);
+
+        assertEquals(Disco.GIALLO, p.getTurno());
+
+        p.gioca(1);
+
+        assertEquals(Disco.ROSSO, p.getTurno());
+    }
+
+    // Perché: inserisce i dischi dall'alto verso il basso e potrebbe occupare la casella sbagliata.
+    @Test
+    void discoCadeVersoIlBasso() {
+        Forza4 p = new Forza4();
+
+        p.gioca(0);
+        p.gioca(0);
+
+        assertEquals(Disco.ROSSO, p.get(0, 0));
+        assertEquals(Disco.GIALLO, p.get(1, 0));
+        assertNull(p.get(2, 0));
+    }
+
+    // Perché: non controlla i limiti della colonna e potrebbe accettare una mossa fuori dalla griglia.
+    @Test
+    void colonnaFuoriLimiti() {
+        Forza4 p = new Forza4();
+
+        assertFalse(p.isValida(-1));
+        assertFalse(p.isValida(Forza4.COLONNE));
+        assertTrue(p.isValida(0));
+    }
+
+    // Perché: non riconosce una partita ancora in corso e potrebbe considerarla finita dopo una sola mossa.
+    @Test
+    void partitaAncoraInCorso() {
+        Forza4 p = new Forza4();
+
+        p.gioca(0);
+
+        assertFalse(p.isFinita());
+        assertNull(p.getVincitore());
+    }
 }
